@@ -4,12 +4,11 @@
 ダウンロードするもの:
   1. JMdict(和英辞書、約20万語)          … 約 15 MB
   2. Transformers.js(ブラウザでAIを動かす部品)… 約 30〜80 MB
-  3. AI翻訳モデル(初期値: NLLB-200 600M)      … 約 1 GB
+  3. AI翻訳モデル FuguMT(英→日・日→英)      … 約 300 MB
 
 使い方:
   python tools/setup.py                 全部
   python tools/setup.py --skip-model    辞書だけ(文章翻訳なし)
-  python tools/setup.py --model Xenova/m2m100_418M   別のモデルを使う
 
 途中で止まっても、もう一度実行すれば続きから再開します。
 """
@@ -139,27 +138,18 @@ def setup_transformers():
 
 
 # ------------------------------------------------------------- 3. 翻訳モデル
+MODELS = {"en-ja": "Kadonox/fugumt-en-ja-onnx", "ja-en": "Kadonox/fugumt-ja-en-onnx"}
 FALLBACK_FILES = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json",
-                  "special_tokens_map.json", "sentencepiece.bpe.model",
+                  "special_tokens_map.json", "source.spm", "target.spm", "vocab.json",
                   "onnx/encoder_model_quantized.onnx", "onnx/decoder_model_merged_quantized.onnx"]
 
 
-def lang_codes(model):
-    m = model.lower()
-    if "nllb" in m:
-        return {"en": "eng_Latn", "ja": "jpn_Jpan"}
-    if "m2m100" in m or "mbart" in m:
-        return {"en": "en", "ja": "ja"}
-    return {"en": "en", "ja": "ja"}
-
-
-def setup_model(model):
-    print(f"\n[3/3] AI翻訳モデル {model}")
+def download_model(model):
     dest = APP / "models" / model
     try:
         info = get_json(f"https://huggingface.co/api/models/{model}")
         names = [s["rfilename"] for s in info.get("siblings", [])]
-        files = [n for n in names if "/" not in n and n.endswith((".json", ".txt", ".model"))]
+        files = [n for n in names if "/" not in n and n.endswith((".json", ".txt", ".model", ".spm"))]
         files += [n for n in names if n in ("onnx/encoder_model_quantized.onnx", "onnx/decoder_model_merged_quantized.onnx")]
         if not any(n.endswith(".onnx") for n in files):
             raise RuntimeError("量子化済み(quantized)の onnx ファイルが見つかりません")
@@ -168,19 +158,26 @@ def setup_model(model):
         files = FALLBACK_FILES
     for f in files:
         try:
-            download(f"https://huggingface.co/{model}/resolve/main/{f}", dest / f, f)
+            download(f"https://huggingface.co/{model}/resolve/main/{f}", dest / f, f"{model.split('/')[-1]}/{f}")
         except RuntimeError:
             if f.endswith(".onnx") or f in ("config.json", "tokenizer.json"):
                 raise
             print(f"  (任意ファイル {f} は無くても動くので飛ばします)")
-    cfg = {"source": "local", "model": model, "dtype": "q8", "lang": lang_codes(model)}
+
+
+def setup_model():
+    print("\n[3/3] AI翻訳モデル FuguMT(英→日・日→英、各 約150MB)")
+    for d, model in MODELS.items():
+        print(f"  {d}: {model}")
+        download_model(model)
+    cfg = {"source": "local", "sizeMB": 150,
+           "models": {d: {"model": m, "dtype": "q8"} for d, m in MODELS.items()}}
     (APP / "data" / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     print("  ✓ app/data/config.json を書き出しました")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", default="Xenova/nllb-200-distilled-600M", help="Hugging Face のモデルID(Transformers.js 用のONNX版)")
     ap.add_argument("--skip-model", action="store_true", help="AI翻訳モデルを取らない(辞書だけ使う)")
     ap.add_argument("--skip-ja", action="store_true", help="和英辞書を取らない")
     a = ap.parse_args()
@@ -191,7 +188,7 @@ def main():
         steps.append(("和英辞書", setup_jmdict))
     if not a.skip_model:
         steps.append(("Transformers.js", setup_transformers))
-        steps.append(("翻訳モデル", lambda: setup_model(a.model)))
+        steps.append(("翻訳モデル", setup_model))
     for name, fn in steps:
         try:
             fn()

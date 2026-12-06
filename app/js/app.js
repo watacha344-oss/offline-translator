@@ -5,7 +5,7 @@ import {
 
 const $ = (id) => document.getElementById(id);
 const input = $('input'), out = $('translation'), chipsEl = $('chips'), entriesEl = $('entries');
-const ui = { dir: 'auto', enReady: false, jaState: '読み込み中', ai: 'off', aiPct: 0, worker: null, jobId: 0, lastAI: '' };
+const ui = { dir: 'auto', enReady: false, jaState: '読み込み中', ai: 'off', m: null, worker: null, jobId: 0, lastAI: '' };
 
 // ------------------------------------------------------------------ 起動
 init();
@@ -39,50 +39,80 @@ function ensureJapanese() {
   return jaPromise;
 }
 
+const DIR_LABEL = { 'en-ja': '英→日', 'ja-en': '日→英' };
+
 async function startAI() {
   let cfg;
   try {
     const r = await fetch('data/config.json');
     if (!r.ok) throw 0;
     cfg = await r.json();
+    if (!cfg.models) throw 0;
   } catch {
     ui.ai = 'none';
     renderStatus(); renderAIState();
     return;
   }
-  $('modelName').textContent = cfg.model;
   ui.cfg = cfg;
+  ui.m = { 'en-ja': { state: 'idle', pct: 0 }, 'ja-en': { state: 'idle', pct: 0 } };
+  $('modelName').textContent = Object.values(cfg.models).map((m) => m.model).join(' / ');
+  cleanupOldModels();
   let enabled = cfg.source === 'local';
   try { enabled = enabled || localStorage.getItem('aiEnabled') === '1'; } catch {}
   if (!enabled) { ui.ai = 'optin'; renderStatus(); renderAIState(); scheduleAI(true); return; }
-  launchAI(cfg);
+  launchAI();
+}
+
+// 以前の大きなモデル(NLLB, 約900MB)の保存分を消して容量を空ける
+async function cleanupOldModels() {
+  try {
+    if (!('caches' in self)) return;
+    const c = await caches.open('transformers-cache');
+    for (const req of await c.keys()) if (/nllb-200/i.test(req.url)) await c.delete(req);
+  } catch {}
 }
 
 function enableAI() {
   try { localStorage.setItem('aiEnabled', '1'); } catch {}
-  launchAI(ui.cfg);
+  launchAI();
   scheduleAI(true);
 }
 
-function launchAI(cfg) {
-  ui.ai = 'loading';
-  renderStatus(); renderAIState();
+function launchAI() {
+  ui.ai = 'on';
   if (ui.worker) ui.worker.terminate();
   const w = new Worker('js/worker.js', { type: 'module' });
   ui.worker = w;
   w.onmessage = ({ data }) => {
-    if (data.type === 'progress') { ui.aiPct = data.pct; renderStatus(); renderAIState(); }
-    if (data.type === 'ready') { ui.ai = 'ready'; renderStatus(); renderAIState(); scheduleAI(true); }
-    if (data.type === 'error') { ui.ai = 'error'; ui.aiError = data.message; renderStatus(); renderAIState(); scheduleAI(true); }
+    const m = data.dir && ui.m[data.dir];
+    if (data.type === 'progress') { m.state = 'loading'; m.pct = data.pct; refreshLoading(data.dir); }
+    if (data.type === 'ready') { m.state = 'ready'; renderStatus(); renderAIState(); }
+    if (data.type === 'error') { m.state = 'error'; m.err = data.message; renderStatus(); renderAIState(); }
     if (data.type === 'result' && data.id === ui.jobId) {
       ui.translating = !data.done;
-      if (data.error) out.innerHTML = `<span class="placeholder">翻訳できませんでした: ${esc(data.error)}</span>`;
+      ui.gotResult = true;
+      if (data.error) showAIError(data.error);
       else { out.textContent = data.text; ui.lastAI = data.text; }
-      $('copy').hidden = !data.text;
+      $('copy').hidden = !data.text || !!data.error;
       renderAIState();
     }
   };
-  w.postMessage({ type: 'load', config: cfg });
+  w.postMessage({ type: 'init', config: ui.cfg });
+  w.postMessage({ type: 'prepare', dir: direction() }); // 今の向きのモデルだけ先に用意
+  renderStatus(); renderAIState();
+}
+
+function refreshLoading(dir) {
+  renderStatus(); renderAIState();
+  if (dir === ui.jobDir && !ui.gotResult) {
+    out.innerHTML = `<span class="placeholder">${DIR_LABEL[dir]}の AI モデルを読み込み中… ${Math.round(ui.m[dir].pct * 100)}%<br>(約${ui.cfg.sizeMB || 150}MB・初回のみ。次回からはオフラインでもすぐ使えます)</span>`;
+  }
+}
+
+function showAIError(msg) {
+  out.innerHTML = `<span class="placeholder">AI 翻訳を起動できませんでした(ネット接続を確認してください): ${esc(msg)}</span>
+    <div class="optin" style="margin-top:12px"><button type="button" class="primary" id="retryAI">もう一度試す</button></div>`;
+  $('retryAI').onclick = () => scheduleAI(true);
 }
 
 function renderStatus() {
@@ -92,17 +122,21 @@ function renderStatus() {
   if (ui.jaState === 'lazy') s.push('和英 (日本語入力時に読込)');
   else if (ui.jaState === 'none') s.push('<span class="warn" title="setup を実行すると和英辞書(約20万語)が入ります">和英辞書 未導入</span>');
   else s.push(ui.jaState === '読み込み中' ? '和英 読み込み中…' : ui.jaState);
-  const ai = { none: '<span class="warn" title="setup を実行すると文章翻訳が使えます">文章翻訳 未導入</span>',
-    loading: `AI 読み込み中 ${Math.round(ui.aiPct * 100)}%`, ready: 'AI 準備完了', error: '<span class="warn">AI 起動エラー</span>',
-    optin: '文章翻訳 オフ', off: '' }[ui.ai];
-  if (ai) s.push(ai);
+  if (ui.ai === 'none') s.push('<span class="warn">文章翻訳 未導入</span>');
+  else if (ui.ai === 'optin') s.push('文章翻訳 オフ');
+  else if (ui.ai === 'on') {
+    const parts = Object.entries(ui.m).filter(([, m]) => m.state !== 'idle').map(([d, m]) =>
+      m.state === 'loading' ? `AI ${DIR_LABEL[d]} ${Math.round(m.pct * 100)}%` : m.state === 'ready' ? `AI ${DIR_LABEL[d]} ✓` : `<span class="warn">AI ${DIR_LABEL[d]} エラー</span>`);
+    s.push(parts.join(' ') || 'AI 準備中');
+  }
   $('status').innerHTML = s.map((x) => `<span>${x}</span>`).join('');
 }
 
 function renderAIState() {
   const el = $('aiState');
   el.className = 'ai-state';
-  if (ui.ai === 'loading') { el.textContent = `AIを準備中… ${Math.round(ui.aiPct * 100)}%`; el.classList.add('working'); }
+  const m = ui.m && ui.m[direction()];
+  if (ui.ai === 'on' && m && m.state === 'loading') { el.textContent = `AIを準備中… ${Math.round(m.pct * 100)}%`; el.classList.add('working'); }
   else if (ui.translating) { el.textContent = '翻訳中'; el.classList.add('working'); }
   else el.textContent = '';
 }
@@ -151,36 +185,31 @@ function sentenceMode() {
 function scheduleAI(force) {
   const t = input.value.trim();
   const d = direction();
-  if (!t) { out.innerHTML = ''; ui.lastAI = ''; $('copy').hidden = true; return; }
+  if (!t) { out.innerHTML = ''; ui.lastAI = ''; ui.lastKey = ''; $('copy').hidden = true; return; }
   const single = !sentenceMode();
-  if (ui.ai !== 'ready') {
-    out.innerHTML = `<span class="placeholder">${{
-      none: single ? '単語の意味は下の辞書に出ます。文章の翻訳には setup の実行が必要です。'
-        : '文章の翻訳には AI 翻訳モデルが必要です。フォルダ内の setup を一度実行してください(ネット接続が必要なのは最初の1回だけ)。',
-      loading: `AI 翻訳モデルを読み込み中です… ${Math.round(ui.aiPct * 100)}%(初回のみ。次回からはすぐ使えます)`,
-      optin: single ? '単語の意味は下の辞書に出ます。' : '',
-      error: 'AI 翻訳を起動できませんでした(ネット接続を確認してください): ' + esc(ui.aiError || ''),
-      off: '',
-    }[ui.ai] || ''}</span>`;
-    if (ui.ai === 'error' && !single) {
-      out.insertAdjacentHTML('beforeend', '<div class="optin" style="margin-top:12px"><button type="button" class="primary" id="retryAI">もう一度試す</button></div>');
-      $('retryAI').onclick = () => { launchAI(ui.cfg); scheduleAI(true); };
-    }
+  if (ui.ai !== 'on') {
+    $('copy').hidden = true;
     if (ui.ai === 'optin' && !single) {
-      out.innerHTML = `<div class="optin"><p>文章の翻訳には AI 翻訳モデルを使います。<br>初回だけ約${ui.cfg.sizeMB || 900}MBをダウンロードしてブラウザに保存し、次回からはオフラインでも動きます。Wi-Fi 環境をおすすめします。</p>
+      out.innerHTML = `<div class="optin"><p>文章の翻訳には AI 翻訳モデル(FuguMT)を使います。<br>初回だけ、使う向きのモデル(約${ui.cfg.sizeMB || 150}MB)をダウンロードしてブラウザに保存し、次回からはオフラインでも動きます。</p>
         <button type="button" class="primary" id="enableAI">AI 文章翻訳を有効にする</button></div>`;
       $('enableAI').onclick = enableAI;
+    } else {
+      out.innerHTML = `<span class="placeholder">${single ? '単語の意味は下の辞書に出ます。'
+        : ui.ai === 'none' ? '文章の翻訳には AI 翻訳モデルが必要です。フォルダ内の setup を一度実行してください。' : ''}</span>`;
     }
     return;
   }
-  if (single) { out.innerHTML = '<span class="placeholder">単語の意味は下の辞書を見てください(意味が複数ある場合はすべて表示します)</span>'; $('copy').hidden = true; return; }
+  if (single) { out.innerHTML = '<span class="placeholder">単語の意味は下の辞書を見てください(意味が複数ある場合はすべて表示します)</span>'; $('copy').hidden = true; ui.lastKey = ''; return; }
   const key = d + '|' + t;
   if (!force && key === ui.lastKey) return;
   ui.lastKey = key;
   ui.jobId++;
-  ui.translating = true; renderAIState();
-  const [src, tgt] = d === 'en-ja' ? ['en', 'ja'] : ['ja', 'en'];
-  ui.worker.postMessage({ type: 'translate', id: ui.jobId, text: t, src, tgt });
+  ui.jobDir = d;
+  ui.gotResult = false;
+  ui.translating = true;
+  if (ui.m[d].state !== 'ready') refreshLoading(d);
+  renderAIState();
+  ui.worker.postMessage({ type: 'translate', id: ui.jobId, text: t, dir: d });
 }
 
 // ------------------------------------------------------------------ 辞書表示

@@ -13,7 +13,7 @@
 ブラウザでそのまま使えます(Vercel で公開)。スマホでは「ホーム画面に追加」するとアプリのように使えます。
 
 - 英和辞書・スラング・熟語はすぐ使えます。和英辞書は日本語を入力したときに読み込みます
-- 文章翻訳は「AI 文章翻訳を有効にする」を押すと、初回だけモデル(約900MB)をダウンロードしてブラウザに保存します
+- 文章翻訳は「AI 文章翻訳を有効にする」を押すと、使う向き(英→日 / 日→英)のモデルだけを初回ダウンロード(各 約150MB)してブラウザに保存します
 - **一度開いた後はオフラインでも動きます**(辞書・画面・AIモデルをブラウザに保存するため)
 
 ### Web版の仕組み(開発者向け)
@@ -29,7 +29,7 @@
 
 - Python 3.8 以上(Windows は [python.org](https://www.python.org/) から。インストール時に「Add python.exe to PATH」にチェック)
 - Chrome / Edge / Safari / Firefox の最近の版
-- 文章翻訳を使う場合:空き容量 約1.2GB、メモリ 8GB 以上推奨
+- 文章翻訳を使う場合:空き容量 約400MB
 
 ### 使い方
 
@@ -41,7 +41,7 @@
 | Mac | `setup.command` をダブルクリック(初回は右クリック→「開く」) |
 | Linux | `./setup.sh` |
 
-和英辞書(JMdict 約20万語)と、AI翻訳モデル(約1GB)をダウンロードします。
+和英辞書(JMdict 約20万語)と、AI翻訳モデル(英→日・日→英 各 約150MB)をダウンロードします。
 途中で止まっても、もう一度実行すれば続きから再開します。
 
 辞書だけでよい場合(文章翻訳なし・軽い):`python tools/setup.py --skip-model`
@@ -75,19 +75,16 @@ python tools/build_dicts.py
 
 ## AI翻訳モデルについて
 
-初期値は Meta の **NLLB-200(600M、8bit量子化)** です。Transformers.js でブラウザ内で動きます。
-1文あたり数秒かかることがあります(PCの性能次第)。別のモデルにしたい場合:
+[FuguMT](https://staka.jp/wordpress/?p=413)(英→日・日→英、Marian 系)を ONNX に変換・8bit量子化したもの(`Kadonox/fugumt-en-ja-onnx` / `Kadonox/fugumt-ja-en-onnx`)を、Transformers.js でブラウザ内で動かします。
 
-```
-python tools/setup.py --model Xenova/m2m100_418M
-```
-
-※ NLLB は CC BY-NC 4.0(非営利利用のみ)です。個人の学習用途なら問題ありません。
+- 向きごとに別モデルで、使う向きだけ読み込むので軽い(各 約150MB)
+- 以前の NLLB-200(約900MB)はスマホや一部PCでメモリ不足になり画面が真っ白になったため変更しました。古い保存データは自動で削除されます
+- ライセンス:CC BY-SA 4.0
 
 ## うまく動かないとき
 
 - **Mac で `CERTIFICATE_VERIFY_FAILED`**:`/Applications/Python 3.x/Install Certificates.command` を実行してから setup をやり直す
-- **「AI 起動エラー」**:ブラウザを Chrome か Edge の最新版にする。メモリ不足のときは他のタブを閉じる
+- **「AI 起動エラー」**:ネット接続を確認して「もう一度試す」。ブラウザは Chrome / Edge / Safari の最新版を推奨
 - **ファイルを直接ダブルクリックで開いても動かない**:`index.html` を直接開くのではなく、必ず start から起動してください(ブラウザの制限のため)
 
 ## フォルダ構成
@@ -102,4 +99,5 @@ tools/          setup.py(初回取得), build_dicts.py(辞書生成), serve.py(�
 
 - EJDict-hand:CC0(パブリックドメイン)
 - JMdict:© Electronic Dictionary Research and Development Group, CC BY-SA 4.0
+- FuguMT:CC BY-SA 4.0
 - 自作スラング・熟語辞書、アプリのコード:自由に改変・利用してください

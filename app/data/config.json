@@ -1,8 +1,9 @@
 {
   "source": "remote",
   "library": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3",
-  "model": "Xenova/nllb-200-distilled-600M",
-  "dtype": "q8",
-  "sizeMB": 900,
-  "lang": { "en": "eng_Latn", "ja": "jpn_Jpan" }
+  "sizeMB": 150,
+  "models": {
+    "en-ja": { "model": "Kadonox/fugumt-en-ja-onnx", "dtype": "q8" },
+    "ja-en": { "model": "Kadonox/fugumt-ja-en-onnx", "dtype": "q8" }
+  }
 }
