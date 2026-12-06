@@ -39,15 +39,21 @@ function ensureJapanese() {
   return jaPromise;
 }
 
+// 設定ファイルが古い形式だったときに使う既定値(Web版)
+const DEFAULT_AI = {
+  source: 'remote', library: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3', sizeMB: 150,
+  models: { 'en-ja': { model: 'Kadonox/fugumt-en-ja-onnx', dtype: 'q8' }, 'ja-en': { model: 'Kadonox/fugumt-ja-en-onnx', dtype: 'q8' } },
+};
 const DIR_LABEL = { 'en-ja': '英→日', 'ja-en': '日→英' };
 
 async function startAI() {
   let cfg;
   try {
-    const r = await fetch('data/config.json');
+    // 設定は必ず最新を読む(古い設定がブラウザに残っていると AI が使えなくなるため)
+    const r = await fetch('data/config.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw 0;
     cfg = await r.json();
-    if (!cfg.models) throw 0;
+    if (!cfg.models) cfg = { ...cfg, ...DEFAULT_AI };
   } catch {
     ui.ai = 'none';
     renderStatus(); renderAIState();
@@ -71,6 +77,8 @@ async function cleanupOldModels() {
     for (const req of await c.keys()) if (/nllb-200/i.test(req.url)) await c.delete(req);
   } catch {}
 }
+
+const isLocalApp = () => /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
 
 function enableAI() {
   try { localStorage.setItem('aiEnabled', '1'); } catch {}
@@ -195,7 +203,8 @@ function scheduleAI(force) {
       $('enableAI').onclick = enableAI;
     } else {
       out.innerHTML = `<span class="placeholder">${single ? '単語の意味は下の辞書に出ます。'
-        : ui.ai === 'none' ? '文章の翻訳には AI 翻訳モデルが必要です。フォルダ内の setup を一度実行してください。' : ''}</span>`;
+        : ui.ai === 'none' ? (isLocalApp() ? '文章の翻訳には AI 翻訳モデルが必要です。フォルダ内の setup を一度実行してください。'
+          : 'AI 翻訳の設定を読み込めませんでした。ページを再読み込みしてください。') : ''}</span>`;
     }
     return;
   }

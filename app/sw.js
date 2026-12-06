@@ -1,5 +1,5 @@
 // 一度開いたら、ネットがなくても使えるようにするためのキャッシュ
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 const LIB = 'lib-v1';
