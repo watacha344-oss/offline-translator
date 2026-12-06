@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オフライン翻訳</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b4a86">
+<meta name="description" content="英語⇔日本語の翻訳・辞書アプリ。スラングや熟語、複数の意味に対応。一度開けばオフラインでも使えます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>オフライン翻訳</h1>
+  <div class="dir" role="group" aria-label="翻訳の向き">
+    <button type="button" data-dir="auto" class="on">自動</button>
+    <button type="button" data-dir="en-ja">英 → 日</button>
+    <button type="button" data-dir="ja-en">日 → 英</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</header>
+
+<main>
+  <section class="panes">
+    <div class="pane">
+      <div class="pane-head">
+        <span id="srcLabel">英語</span>
+        <button type="button" class="icon" id="swap" title="入れ替える" aria-label="原文と訳文を入れ替える">⇄</button>
+      </div>
+      <label for="input" class="sr">翻訳したい単語や文章</label>
+      <textarea id="input" placeholder="単語・熟語・スラング・文章を入力(例: give up / no cap / やばい)" spellcheck="false" autofocus></textarea>
+      <div class="pane-foot">
+        <span class="hint">Ctrl + Enter ですぐ翻訳</span>
+        <button type="button" class="text" id="clear">消す</button>
+      </div>
+    </div>
+    <div class="pane out">
+      <div class="pane-head">
+        <span id="dstLabel">日本語</span>
+        <span class="ai-state" id="aiState"></span>
+        <button type="button" class="text" id="copy" hidden>コピー</button>
+      </div>
+      <div id="translation" class="translation" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="dict" aria-label="辞書">
+    <div id="chips" class="chips"></div>
+    <div id="entries"></div>
+  </section>
+</main>
+
+<footer>
+  辞書: <a href="https://github.com/kujirahand/EJDict">EJDict-hand</a>(CC0)・
+  <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a>(© EDRDG, CC BY-SA 4.0)・
+  スラング/熟語は同梱の自作辞書 ・ 翻訳AI: Transformers.js + <span id="modelName">未導入</span>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

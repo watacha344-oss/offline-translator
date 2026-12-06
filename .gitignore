@@ -1,0 +1,10 @@
+downloads/
+app/models/*
+!app/models/.keep
+app/vendor/*
+!app/vendor/.keep
+app/data/ja.json
+__pycache__/
+*.part
+.vercel
+.DS_Store

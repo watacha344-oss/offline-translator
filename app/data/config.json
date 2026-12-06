@@ -1,0 +1,8 @@
+{
+  "source": "remote",
+  "library": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3",
+  "model": "Xenova/nllb-200-distilled-600M",
+  "dtype": "q8",
+  "sizeMB": 900,
+  "lang": { "en": "eng_Latn", "ja": "jpn_Jpan" }
+}

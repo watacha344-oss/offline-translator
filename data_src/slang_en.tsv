@@ -1,0 +1,500 @@
+# 英語スラング・口語(見出し語 TAB 意味(" / "区切り) TAB 例文)
+# 行頭 # はコメント。自由に追記できます。追記後は tools/build_dicts.py を実行。
+lit	(パーティーなどが)最高に盛り上がっている / すごくいい、イケてる / 酔っぱらった、ハイになった	The party last night was lit.
+salty	(ささいなことで)不機嫌な、すねた / 根に持っている、悔しがっている	Why are you so salty about losing?
+ghost	(連絡を)突然断つ、既読無視して音信不通になる	He ghosted me after two dates.
+vibe	雰囲気、ノリ、感じ / (人・場所から受ける)印象 / のんびりくつろぐ、ノリが合う	This café has a great vibe.
+vibe check	ノリ・気分の確認、雰囲気チェック	Vibe check: how's everyone feeling?
+vibes	雰囲気、感じ(複数形で漠然と)	I'm getting weird vibes from him.
+sus	怪しい、うさんくさい(suspiciousの略) / 疑わしい行動をする	That guy is acting kind of sus.
+chill	落ち着いた、のんびりした / 気さくな、感じのいい / くつろぐ、だらだら過ごす / 落ち着いて!	Let's just chill at home tonight.
+chill out	落ち着く、冷静になる / くつろぐ	Chill out, it's not a big deal.
+dude	(呼びかけ)おい、なあ、お前 / やつ、男 / (驚き・あきれ)マジかよ	Dude, that was insane.
+bro	(男性への呼びかけ)兄弟、お前、相棒 / 男友達	Thanks, bro.
+bruh	(あきれ・失望)はぁ…、マジか、おいおい / (呼びかけ)お前	Bruh, you forgot the tickets?
+fam	仲間、親友たち、身内	What's up, fam?
+homie	親友、ダチ、仲間	He's my homie from high school.
+bestie	親友、大の仲良し	Me and my bestie went shopping.
+squad	いつもの仲間、グループ	The whole squad is coming.
+cool	いいね、了解 / かっこいい、すてきな / 平気な、問題ない / 冷静な	Are we cool? — Yeah, we're cool.
+awesome	すごくいい、最高の、すばらしい / (返事で)いいね、了解	That concert was awesome!
+sick	すごい、最高の、イケてる / 気持ち悪い、ひどい	That skateboard trick was sick!
+dope	すごくいい、かっこいい / ばか、まぬけ / 麻薬(特にマリファナ)	Your new shoes are dope.
+fire	最高の、すごくいい、激アツの	This song is fire.
+slaps	(曲・料理などが)最高にいい、めちゃくちゃいい	This track slaps.
+banger	ノリのいい名曲、神曲 / 大ヒット	That new single is a banger.
+bop	ノリのいい曲、いい曲	This song is a total bop.
+lowkey	ひそかに、正直ちょっと、地味に / 控えめな、目立たない	I lowkey want to go home.
+highkey	正直めっちゃ、あからさまに、本気で	I highkey love this show.
+no cap	マジで、嘘じゃなく、ガチで	That was the best pizza I've ever had, no cap.
+cap	嘘、でたらめ / 嘘をつく	That's cap. You weren't there.
+facts	ほんとそれ、まさにその通り	"Mondays are the worst." "Facts."
+bet	了解、いいよ、オッケー / 絶対そうだ、間違いない	"See you at 8?" "Bet."
+slay	大成功する、圧倒する、完璧に決める / (服装などが)最高に似合う	She slayed that performance.
+ate	完璧にやってのけた、決まってた(ate it / ate that)	Her outfit? She ate.
+period	以上、異論なし(主張を強調する)	She's the best singer, period.
+tea	ゴシップ、噂話、内輪の話	Spill the tea! What happened?
+spill the tea	噂話・秘密を話す、ぶっちゃける	Come on, spill the tea.
+shade	遠回しな悪口、嫌み / 敵意	She's throwing shade at her ex.
+throw shade	遠回しにけなす、嫌みを言う	Stop throwing shade at me.
+extra	大げさな、やりすぎな、オーバーな	He's so extra with his birthday plans.
+basic	ありきたりな、平凡な、流行に乗っただけの	That's such a basic Instagram caption.
+cringe	痛い、恥ずかしい、見ていられない / ゾッとする、ひく	His dance video was so cringe.
+cringey	痛々しい、見ていて恥ずかしくなる	That ad is really cringey.
+mid	微妙な、普通の、大したことない	The movie was mid, honestly.
+goat	史上最高の人(Greatest Of All Time) / 最強	Messi is the GOAT.
+legit	本物の、正当な / マジで、本当に / すごくいい	Is this website legit?
+lowkey sus	ちょっと怪しい	That offer is lowkey sus.
+rizz	(異性を)口説く力、魅力、モテ力 / 口説く(rizz up)	He's got serious rizz.
+simp	(好きな相手に)尽くしすぎる人、貢ぐ人 / 媚びる	Stop simping for her.
+stan	熱狂的なファン(である)、推す	I stan this band.
+fan service	ファンサービス	The final scene was pure fan service.
+flex	見せびらかす、自慢する / 自慢、見せびらかし	He's just flexing his new car.
+weird flex but ok	変な自慢だけど、まあいいけど	You've never seen Star Wars? Weird flex, but OK.
+drip	おしゃれな服装、イケてるファッション	Check out his drip.
+fit	服装、コーデ(outfitの略)	Nice fit today!
+glow up	見違えるほど垢抜けること、イメチェンして成長すること / 垢抜ける	She had a major glow-up after high school.
+glow-up	見違えるような変身、垢抜け	What a glow-up!
+main character	主人公気取りの人 / 主役のようにふるまう	He's got main character energy.
+energy	(人・場所の)雰囲気、ノリ、オーラ	I love her chaotic energy.
+NPC	自分の意見のない人、モブキャラ	He acts like an NPC.
+touch grass	(ネットばかりしてないで)外に出ろ、現実に戻れ	You need to touch grass.
+ratio	(SNSで)元投稿より反論の方が多く支持されること / 論破する	He got ratioed so hard.
+based	(他人を気にせず)自分の意見を貫いてて立派な、正論な	That take is based.
+woke	社会問題(特に差別)に意識が高い / (皮肉で)意識高い系の	The company is trying to look woke.
+cancel	(不祥事などで)ボイコットする、見放す	The internet tried to cancel him.
+canceled	(炎上して)見放された、オワコンになった	He's canceled after that tweet.
+FOMO	取り残される不安、見逃すことへの恐れ(Fear Of Missing Out)	I bought it because of FOMO.
+YOLO	人生一度きり(You Only Live Once)	Let's go skydiving. YOLO!
+TBH	正直に言うと(To Be Honest)	TBH, I didn't like it.
+IMO	私の意見では(In My Opinion)	IMO, the book is better.
+IMHO	私見では、恐縮ですが(In My Humble Opinion)	IMHO, we should wait.
+IDK	わからない(I Don't Know)	IDK what to eat.
+LOL	(笑)、爆笑(Laughing Out Loud) / 冗談だよ	That's hilarious lol
+LMAO	大爆笑、草(Laughing My Ass Off)	LMAO that video!
+OMG	なんてこった、マジで!?(Oh My God)	OMG, I can't believe it!
+BRB	すぐ戻る(Be Right Back)	BRB, getting coffee.
+BTW	ところで(By The Way)	BTW, are you coming tomorrow?
+FYI	参考までに、念のため(For Your Information)	FYI, the meeting moved to 3.
+ASAP	できるだけ早く(As Soon As Possible)	Send it ASAP.
+DM	ダイレクトメッセージ / DMを送る	DM me the details.
+NGL	正直に言うと、嘘じゃなく(Not Gonna Lie)	NGL, that was fun.
+SMH	あきれて首を振る、やれやれ(Shaking My Head)	He lost his keys again smh.
+TFW	〜するときのあの気持ち(That Feeling When)	TFW you finish your homework early.
+IRL	現実で、リアルで(In Real Life)	We met IRL last year.
+ICYMI	見逃した人のために(In Case You Missed It)	ICYMI, here's the recap.
+TL;DR	長すぎて読まなかった / 要約すると(Too Long; Didn't Read)	TL;DR: the project is delayed.
+GG	いい試合だった(Good Game) / 終わった、詰んだ	GG, well played.
+OP	強すぎる、チート級の(OverPowered) / 元の投稿者(Original Poster)	This character is so OP.
+nerf	(ゲームで)弱体化する / 弱体化	They nerfed my favorite weapon.
+buff	(ゲームで)強化する / 筋骨たくましい / 〜マニア、愛好家	He's a history buff.
+noob	初心者、下手くそ、ド素人	Don't be such a noob.
+newbie	初心者、新人	I'm a newbie at golf.
+troll	(ネットで)わざと人を怒らせる人、荒らし / からかう、荒らす	Don't feed the trolls.
+meme	ミーム、ネタ画像、ネットで流行るネタ	That meme is everywhere.
+viral	(ネットで)爆発的に広まった、バズった	The video went viral.
+go viral	バズる、爆発的に拡散する	Her post went viral overnight.
+clickbait	釣りタイトル、クリック稼ぎの記事	That headline is total clickbait.
+doomscrolling	悪いニュースをだらだら見続けること	Stop doomscrolling and go to bed.
+binge-watch	(ドラマなどを)一気見する	I binge-watched the whole season.
+binge	(飲食・視聴などの)やりすぎ、どか食い / 一気に〜する	I went on a snack binge.
+hangry	お腹が空いてイライラした(hungry+angry)	Feed me, I'm hangry.
+adulting	大人としての面倒なこと(家事・支払いなど)をすること	Paying bills? Ugh, adulting.
+bae	恋人、大好きな人	Going out with bae tonight.
+boo	恋人、ダーリン / ブーイング(する)	Hey boo, miss you.
+crush	片思いの相手、好きな人 / 好きになる(have a crush on)	I have a crush on my classmate.
+date	デート(する) / デートの相手	I've got a date on Friday.
+DTR	関係をはっきりさせる話し合い(Define The Relationship)	We need to have the DTR talk.
+situationship	付き合ってはいないが曖昧な恋愛関係	It's not a relationship, it's a situationship.
+red flag	危険信号、ヤバい兆候(特に恋愛相手の)	Being rude to waiters is a red flag.
+green flag	いい兆候、好印象ポイント	He listens to you? Green flag.
+ick	(相手への)冷める瞬間、生理的に無理になること	He chewed loudly and I got the ick.
+catfish	(ネットで)他人になりすまして人をだます(人)	He got catfished on a dating app.
+third wheel	(カップルの中の)邪魔者、お邪魔虫	I don't want to be the third wheel.
+friend zone	友達止まり(の関係) / 友達としか見ない	She friend-zoned me.
+wingman	(恋愛の)手助け役、援護役	Be my wingman tonight.
+hook up	(性的に)関係を持つ / 〜をつなぐ、接続する / 〜を手に入れてやる、世話する	Can you hook me up with tickets?
+hookup	一時的な性的関係 / (機器の)接続	The hotel has a cable hookup.
+booty call	セックス目的の呼び出し	It was just a booty call.
+hot	セクシーな、魅力的な / 人気の、話題の / 辛い / 盗品の	That's a hot topic right now.
+cute	かわいい / (皮肉で)気の利いたつもりの、生意気な	Don't get cute with me.
+fine	(人が)魅力的な、イケてる / 大丈夫な / (皮肉で)結構なことで	He's so fine.
+snatched	(体型・見た目が)完璧な、決まってる	Her waist is snatched.
+thicc	(体が)むっちりしていて魅力的な	—
+swole	ムキムキの、筋肉隆々の	He got swole over the summer.
+ripped	筋肉質で引き締まった / 酔っぱらった / 破れた	He's totally ripped.
+jacked	筋肉ムキムキの / 盗まれた / 興奮した	That guy is jacked.
+wasted	泥酔した / 無駄にされた	He got wasted at the party.
+hammered	泥酔した、ベロベロの	They were hammered by midnight.
+tipsy	ほろ酔いの	I'm a little tipsy.
+buzzed	ほろ酔いの / (カフェインなどで)ハイな	I'm buzzed after two beers.
+hangover	二日酔い / (過去の)名残	I have a terrible hangover.
+pregame	(飲み会・パーティー前に)家で飲んでおく	Let's pregame at my place.
+high	(麻薬で)ハイな / 興奮した	He was high as a kite.
+stoned	(マリファナで)ハイになった	—
+blazed	(マリファナで)ハイになった	—
+420	マリファナ(を吸うこと)の隠語	—
+weed	マリファナ / 雑草	—
+plug	売人、何かを手に入れてくれるツテ / 宣伝(する)	He's the plug for concert tickets.
+shameless plug	図々しい宣伝(自分の宣伝をするとき)	Shameless plug: check out my channel.
+broke	金欠の、一文無しの	I can't go, I'm broke.
+bucks	ドル	It costs fifty bucks.
+buck	1ドル	Can I borrow a buck?
+grand	1000ドル	It cost two grand.
+dough	お金 / 生地	He's making serious dough.
+bread	お金 / パン	Gotta get that bread.
+cash cow	ドル箱、金のなる木	The app is a cash cow.
+rip-off	ぼったくり / パクリ、模倣品	$20 for a coffee? What a rip-off.
+rip off	ぼったくる / 盗む、パクる	They ripped me off.
+steal	(値段が)掘り出し物、超お得	At $10, it's a steal.
+splurge	ぜいたくする、散財する / 散財	I splurged on a new laptop.
+hustle	必死に働く、稼ぐ / 副業、稼ぎ / 詐欺、ペテン	He's always on the hustle.
+side hustle	副業	My side hustle is selling stickers.
+grind	(勉強・仕事の)地道な努力、苦行 / がり勉する、がむしゃらに働く	Back to the grind.
+on the grind	必死に頑張っている最中で	I'm on the grind for finals.
+gig	(ミュージシャンの)ライブ、出演 / (単発の)仕事	I've got a gig on Saturday.
+gig economy	単発仕事で成り立つ経済	—
+boss	最高の、すごい / ボス、上司 / 牛耳る	You handled that like a boss.
+like a boss	完璧に、余裕で、かっこよく	He parked like a boss.
+kill it	大成功する、見事にやってのける	You killed it on stage!
+killing it	(〜で)大成功している、絶好調だ	She's killing it at her new job.
+nail it	完璧にやる、うまくやる	You nailed the interview.
+crush it	大成功する、圧倒する	We crushed it this quarter.
+bomb	大失敗する、すべる / (bombで)最高のもの(the bomb)	The movie bombed at the box office.
+the bomb	最高のもの、すごくいいもの	This pizza is the bomb.
+flop	大失敗(する)、不発	The sequel was a flop.
+epic	すごい、壮大な / (皮肉で)とんでもない	That was an epic fail.
+epic fail	大失敗、大ポカ	—
+fail	失敗、ミス(名詞として)	That's a total fail.
+win	いいこと、成功(名詞として)	Free pizza? That's a win.
+big W	大勝利、大成功	That's a big W.
+L	負け、失敗(take an L = 負ける)	He took an L on that one.
+take the L	負けを認める、失敗を受け入れる	Just take the L and move on.
+W	勝ち、成功	Getting that job is a huge W.
+savage	(容赦なく)痛烈な、えげつない / 最高にかっこいい	That comeback was savage.
+brutal	ひどい、きつい、えげつない	The exam was brutal.
+gnarly	すごい、最高の / ひどい、気持ち悪い	That wave was gnarly!
+rad	すごくいい、イケてる	That's so rad!
+tight	(仲が)親しい / けちな / かっこいい	We're really tight.
+stoked	大喜びの、わくわくしている	I'm so stoked for the trip.
+psyched	わくわくしている、楽しみな	I'm psyched about the game.
+pumped	やる気満々の、興奮した	I'm pumped for tonight.
+hyped	大興奮の、盛り上がった	Everyone's hyped for the new album.
+hype	誇大宣伝、騒ぎ / 盛り上げる、煽る	It didn't live up to the hype.
+hype up	(人・ものを)盛り上げる、持ち上げる	Hype me up before my speech!
+over it	もううんざり、もうどうでもいい	I'm so over it.
+done	もう嫌だ、もう限界、うんざり	I'm done with this class.
+dead	(笑いすぎて)死ぬ、ウケる / 静まりかえった	I'm dead 😂
+I'm dead	笑い死ぬ、ウケすぎる	That video—I'm dead.
+I can't	もう無理(笑いや感情が抑えられない)	I can't with you.
+I can't even	言葉にならない、もう無理	I can't even right now.
+literally	(強調で)マジで、本当に / 文字どおり	I literally died laughing.
+totally	完全に、まったく / (返事で)その通り	Totally! Let's do it.
+for real	マジで、本当に / (質問で)本気?	For real? You won?
+deadass	マジで、本気で、ガチで	I'm deadass serious.
+on God	神に誓って、マジで	On God, I didn't do it.
+fr	マジで(for real)	fr that was amazing
+same	わかる、私も	"I'm so tired." "Same."
+mood	わかる、それな(共感)	Sleeping all day? Mood.
+big mood	めっちゃわかる、超共感	—
+relatable	共感できる、あるある	That post is so relatable.
+it's giving	〜っぽい、〜感がある	It's giving 2000s fashion.
+slay queen	(女性を称えて)最高!、輝いてる	—
+yass	(興奮・称賛)イエーイ、いいね	Yass, queen!
+oof	うっ、痛っ、うわ(気まずさ・同情)	Oof, that's rough.
+yikes	うわっ、ひえー(驚き・気まずさ)	Yikes, that's expensive.
+welp	まあ、仕方ない(あきらめ)	Welp, we missed the bus.
+meh	微妙、どうでもいい、パッとしない	The food was meh.
+nah	いや、違う(no)	Nah, I'm good.
+yep	うん、そう(yes)	Yep, that's right.
+yup	うん(yes)	—
+nope	いいえ、違う(no)	Nope, not happening.
+gonna	〜するつもり(going to)	I'm gonna sleep.
+wanna	〜したい(want to)	Wanna grab lunch?
+gotta	〜しなきゃ(got to / have got to)	I gotta go.
+kinda	ちょっと、なんか(kind of)	I'm kinda tired.
+sorta	ちょっと、ある程度(sort of)	—
+dunno	知らない(don't know)	I dunno.
+lemme	〜させて(let me)	Lemme see.
+gimme	ちょうだい(give me)	Gimme a sec.
+ain't	〜じゃない(am not / isn't / aren't / haven't)	That ain't right.
+y'all	あなたたち、みんな(主に米南部)	Y'all ready?
+ya	あなた(you)	See ya!
+cuz	だって、なぜなら(because) / いとこ、仲間(cousin)	I left cuz I was bored.
+'cause	だって、なぜなら(because)	—
+whatever	どうでもいい、勝手にすれば / 何でも	Whatever, I don't care.
+my bad	ごめん、俺のミス	Oops, my bad.
+no worries	気にしないで、大丈夫	"Sorry!" "No worries."
+no biggie	大したことないよ	—
+no big deal	大したことない	—
+no sweat	お安い御用、楽勝	—
+my pleasure	どういたしまして	—
+you bet	もちろん、どういたしまして	"Thanks!" "You bet."
+sure thing	もちろん、いいよ / どういたしまして	—
+gotcha	わかった、了解 / 捕まえた、引っかかった	Gotcha, I'll be there.
+got it	わかった、了解	—
+what's up	どうしたの、元気? / (挨拶)よっ	What's up, man?
+sup	よっ、元気?(what's upの略)	Sup?
+'sup	よっ、元気?	—
+how's it going	調子どう?	—
+long time no see	久しぶり	—
+catch you later	またね	—
+later	またね、じゃあね	Later!
+peace out	じゃあね、バイバイ	Peace out!
+I'm out	もう行くわ、抜ける	I'm out, guys.
+dip	(急に)帰る、立ち去る	Let's dip before it gets crowded.
+bounce	立ち去る、帰る	I gotta bounce.
+crash	(人の家に)泊まる、寝る / 押しかける / 墜落(する)	Can I crash at your place?
+crash a party	パーティーに押しかける	—
+hang out	ぶらぶらする、一緒に遊ぶ、つるむ	Let's hang out this weekend.
+hangout	たまり場	—
+kick back	くつろぐ、のんびりする / リベート、賄賂(kickback)	Let's kick back and watch a movie.
+veg out	だらだら過ごす、何もしないでくつろぐ	I'm going to veg out on the couch.
+netflix and chill	(婉曲)家で映画を見るという口実で誘う	—
+couch potato	テレビばかり見ている怠け者	—
+party animal	パーティー好き	—
+night owl	夜型の人、宵っ張り	—
+early bird	早起きの人 / 早めに来る人	—
+wallflower	(パーティーで)壁の花、内気な人	—
+nerd	オタク、ガリ勉 / (分野の)マニア	I'm a total science nerd.
+geek	オタク、マニア	—
+dork	まぬけ、ダサいやつ(愛嬌を込めて)	You're such a dork.
+weeb	日本アニメ・文化のオタク	—
+otaku	オタク	—
+jerk	嫌なやつ、最低なやつ	Don't be a jerk.
+creep	気持ち悪いやつ / ゾッとさせる人	That guy is a creep.
+creepy	気味の悪い、ぞっとする	—
+loser	負け犬、ダメなやつ / 負けた人	—
+wannabe	〜気取り、〜になりたがり	He's a rock-star wannabe.
+poser	見せかけだけの人、にわか	—
+try-hard	必死すぎる人、頑張りすぎて痛い人	He's such a try-hard.
+Karen	(白人中年女性で)理不尽にクレームを言う人	She went full Karen on the waiter.
+OK boomer	(年配者の説教に)はいはい、時代遅れだね	—
+boomer	ベビーブーマー世代 / 時代遅れの年寄り	—
+Gen Z	Z世代	—
+zoomer	Z世代の人	—
+millennial	ミレニアル世代の人	—
+sketchy	怪しい、うさんくさい / ざっくりした、大まかな	That neighborhood is sketchy.
+shady	怪しい、いかがわしい / 陰の	He's a shady guy.
+fishy	怪しい、うさんくさい	Something smells fishy.
+dodgy	(英)怪しい、ぼろい、危なっかしい	—
+iffy	怪しい、不確かな、微妙な	The weather looks iffy.
+dicey	危なっかしい、きわどい	—
+janky	ぼろい、ちゃちな、ちゃんと動かない	This app is so janky.
+busted	壊れた / (悪事が)バレた、捕まった	You're busted!
+bust	失敗、不発 / 逮捕(する) / 壊す	—
+screw up	しくじる、台無しにする / 失敗	I screwed up the test.
+mess up	しくじる、めちゃくちゃにする	—
+mess with	〜にちょっかいを出す、からかう / 〜をいじる	Don't mess with me.
+freak out	パニックになる、取り乱す / 興奮する	Don't freak out.
+flip out	激怒する、キレる / パニックになる	He flipped out when he saw the bill.
+lose it	キレる / 大笑いする / 正気を失う	I totally lost it.
+snap	(怒りで)キレる / (指を)鳴らす / (英)同じだ!	She finally snapped.
+pissed	(米)激怒した / (英)泥酔した	He's pissed at me.
+pissed off	激怒した、むかついた	—
+ticked off	イラっとした、腹を立てた	—
+mad	怒った(米) / すごく、超(英口語) / 正気でない	He's mad at me.
+bummed	がっかりした、落ち込んだ	I'm bummed I missed the show.
+bummer	残念なこと、がっかり	What a bummer.
+sucks	最悪だ、ひどい(〜 sucks)	This weather sucks.
+suck	最悪だ、下手だ / 吸う	I suck at math.
+lame	ダサい、つまらない / 説得力のない	That excuse is lame.
+corny	ダサい、陳腐な、寒い	His jokes are so corny.
+cheesy	安っぽい、ダサい、くさい	That line is so cheesy.
+tacky	悪趣味な、安っぽい	—
+toxic	(人間関係が)有害な、毒のある	It was a toxic relationship.
+gaslight	(相手の記憶・正気を)疑わせて操る	Stop gaslighting me.
+gatekeep	(趣味・情報などを)独り占めする、仲間に入れない	Don't gatekeep the good restaurants.
+gatekeeping	独占的に排除すること	—
+girlboss	(野心的な)できる女性	—
+mansplain	(男性が女性に)見下して説明する	—
+humblebrag	謙遜を装った自慢	—
+stan Twitter	熱狂的ファンのSNS界隈	—
+fandom	ファン層、ファン界隈	—
+ship	(キャラ同士の)カップリングを推す	I ship them so hard.
+OTP	一番推しのカップリング(One True Pairing)	—
+spoiler	ネタバレ	No spoilers, please!
+spoiler alert	ネタバレ注意	—
+plot twist	予想外の展開、どんでん返し	—
+canon	公式設定、正史	—
+headcanon	個人的な脳内設定	—
+receipts	証拠(スクショなど)	She's got the receipts.
+cap or no cap	嘘かマジか	—
+on fleek	完璧な、決まってる(古め)	Your eyebrows are on fleek.
+fleek	完璧(on fleekで)	—
+lit af	最高に盛り上がってる	—
+af	めちゃくちゃ、超(as f***)	I'm tired af.
+asf	めちゃくちゃ、超(as f***)	—
+hella	すごく、超、たくさんの(主に米西海岸)	That's hella cool.
+wicked	すごく、超(米北東部) / 最高の / 邪悪な	That's wicked good.
+mega	すごく、超	—
+super	すごく、超	—
+crazy	すごく、超 / 狂った / 夢中な	That's crazy good.
+insane	ありえないほどすごい / 狂った	—
+nuts	正気でない / 夢中な(nuts about)	You're nuts!
+bonkers	いかれた、めちゃくちゃな	—
+bananas	いかれた、めちゃくちゃな	—
+cuckoo	いかれた	—
+psycho	いかれたやつ	—
+chicken	臆病者、弱虫 / 臆病な	Don't be a chicken.
+chicken out	怖じ気づいてやめる	He chickened out at the last minute.
+wimp	弱虫、意気地なし	—
+scaredy-cat	怖がり、臆病者	—
+cheapskate	けち、しみったれ	—
+stingy	けちな	—
+tightwad	けち	—
+freebie	無料の物、おまけ	—
+deal	取引 / (感嘆で)それで決まり / 問題、こと	Deal! / What's the deal?
+big deal	大ごと / (皮肉で)それがどうした	Big deal.
+what's the deal	どうなってるの?	What's the deal with him?
+bad	最高の、イケてる / ひどい / (bad at)下手な	That car is bad!
+badass	かっこいい、すごい、手ごわい / 不良	She's a total badass.
+sweet	いいね、やった / かわいい、親切な	Sweet! We won!
+neat	いいね、すてき / きちんとした / (酒が)ストレートの	That's a neat idea.
+nifty	気の利いた、便利な	—
+swag	かっこよさ、イケてる感じ / 販促グッズ、ノベルティ	—
+bling	派手なアクセサリー、キラキラした物	—
+kicks	スニーカー、靴	Nice kicks!
+threads	服	—
+ride	車、乗り物	Nice ride!
+wheels	車	—
+crib	家、住まい	Welcome to my crib.
+pad	家、部屋	—
+digs	住まい、下宿	—
+joint	店、場所 / マリファナタバコ	—
+spot	場所、店 / 見つける	This is my favorite spot.
+sesh	集まり、セッション(session)	Study sesh tonight?
+convo	会話(conversation)	—
+rando	見知らぬ人、無関係の人(random person)	Some rando messaged me.
+random	知らない(人)、意味不明な、脈絡のない	That was so random.
+pro	プロ、熟練者 / 利点	—
+ace	得意な人 / 完璧にこなす / エース	She aced the exam.
+whiz	名人、達人	He's a math whiz.
+guru	専門家、達人	—
+smart cookie	賢い人	—
+tough cookie	手ごわい人、タフな人	—
+hot shot	やり手、切れ者(自惚れ気味)	—
+big shot	大物、お偉いさん	—
+bigwig	大物、お偉方	—
+couch surf	(友人宅を)泊まり歩く	—
+staycation	自宅や近場で過ごす休暇	—
+brunch	ブランチ	—
+foodie	グルメ、食通	—
+munchies	お菓子、つまみ / 空腹感	I've got the munchies.
+grub	食べ物、メシ	Let's get some grub.
+chow	食べ物 / 食べる(chow down)	—
+fast-food joint	ファストフード店	—
+booze	酒 / 酒を飲む	—
+cuppa	(英)一杯の紅茶	—
+quid	(英)ポンド	It's five quid.
+mate	(英・豪)友達、相棒 / (呼びかけ)お前	Cheers, mate!
+cheers	(英)ありがとう / じゃあね / 乾杯	—
+bloody	(英)すごく、ひどく(強調)	It's bloody cold.
+knackered	(英)へとへとに疲れた	I'm knackered.
+gutted	(英)ひどくがっかりした	I was gutted when we lost.
+chuffed	(英)とてもうれしい	I'm chuffed to bits.
+skint	(英)金欠の	—
+gobsmacked	(英)唖然とした、びっくり仰天した	—
+fancy	(英)〜したい、好きだ / しゃれた、高級な	Do you fancy a drink?
+mental	(英)いかれた / すごい	—
+cheeky	(英)生意気な、ずうずうしい / ちょっとした(cheeky pint)	—
+innit	(英)〜だよね(isn't it)	It's cold, innit?
+bloke	(英)男、やつ	—
+lad	(英)若者、男 / 仲間	—
+banter	(英)気の利いた冗談の言い合い、軽口	—
+brekkie	(英・豪)朝食	—
+arvo	(豪)午後	See you this arvo.
+reckon	思う、〜だと見る	I reckon it'll rain.
+loo	(英)トイレ	—
+sorted	(英)解決した、片付いた	It's all sorted.
+ta	(英)ありがとう	—
+blimey	(英)うわっ、なんてこった	—
+gosh	ああ、まあ(驚き)	—
+geez	うわ、まったく(驚き・いらだち)	Geez, calm down.
+jeez	うわ、まったく	—
+dang	ちぇっ、くそっ(damnの婉曲)	—
+darn	ちぇっ(damnの婉曲)	—
+heck	いったい、くそっ(hellの婉曲)	What the heck?
+damn	くそっ、ちくしょう / すごく、めちゃ / ちぇっ	Damn, that's good.
+crap	くだらないもの、がらくた / くそっ	—
+BS	でたらめ、たわごと(bullshit)	—
+bull	でたらめ、たわごと	That's a load of bull.
+hogwash	たわごと	—
+baloney	たわごと、でたらめ	—
+shut up	黙れ / (驚き)まさか、嘘でしょ	Shut up! You got the job?
+no way	まさか、ありえない / 絶対いや	No way! Really?
+get out	まさか、嘘でしょ / 出て行け	Get out! Seriously?
+you wish	そうだといいね(そんなわけない)	—
+as if	まさか、ありえない	As if!
+in your dreams	夢でも見てろ	—
+duh	当たり前でしょ	—
+well, duh	当たり前じゃん	—
+whatevs	どうでもいい(whatever)	—
+totes	完全に(totally)	—
+obvi	明らかに(obviously)	—
+probs	たぶん(probably)	—
+def	絶対に(definitely)	—
+deets	詳細(details)	Send me the deets.
+info	情報	—
+pic	写真	—
+pics	写真	—
+vid	動画	—
+selfie	自撮り	—
+photobomb	(写真に)割り込んで写る	—
+emoji	絵文字	—
+hashtag	ハッシュタグ	—
+influencer	インフルエンサー	—
+content creator	コンテンツ制作者	—
+streamer	配信者	—
+stream	配信(する) / (音楽などを)ストリーミングで聴く	—
+subscriber	登録者	—
+unfollow	フォローを外す	—
+block	ブロックする	—
+mute	ミュートする	—
+lurk	(ネットで)見るだけで書き込まない、ROMる	—
+lurker	ROM専	—
+shitpost	くだらない投稿、クソ投稿	—
+bot	ボット / (ゲームで)下手なやつ	—
+cracked	(ゲームで)めちゃくちゃうまい	He's cracked at Fortnite.
+clutch	土壇場で決める、ここ一番の / 決定的な場面	That was clutch!
+carry	(チームを)引っ張る、キャリーする	She carried the whole team.
+tryhard	ガチ勢、必死すぎる人	—
+sweaty	(ゲームで)ガチすぎる	—
+lag	ラグ、遅延 / 遅れる	—
+AFK	離席中(Away From Keyboard)	—
+GL	幸運を(Good Luck)	—
+HF	楽しんで(Have Fun)	—
+rage quit	キレてゲームをやめる	—
+gaslighting	ガスライティング、心理的に操ること	—
+sksksk	(興奮・笑い)キャー	—
+periodt	以上!(periodの強調)	—
+bussin	(食べ物が)めちゃくちゃうまい	This burger is bussin.
+bussin'	めちゃくちゃうまい	—
+delulu	妄想しがちな、現実離れした(delusional)	She's a bit delulu about him.
+skibidi	(意味なしのネタ語)ふざけた、ばかげた	—
+gyat	(驚き・見とれて)うおっ	—
+aura	(人の)存在感、かっこよさ、オーラ	He's got so much aura.
+cooked	終わった、詰んだ、もうダメだ	If the teacher checks, we're cooked.
+let him cook	(邪魔せず)最後までやらせてみろ	—
+let them cook	(邪魔せず)最後までやらせてみろ	—
+cook	(すごいことを)やってのける / 料理する	He's cooking right now.
+understood the assignment	完璧にやった、求められていることを理解していた	She understood the assignment.
+caught in 4K	言い逃れできない証拠を押さえられた	—
+hits different	いつもと違って特別に良い、格別だ	Coffee hits different in the morning.
+rent free	(頭から)離れない、ずっと考えてしまう	That song lives rent free in my head.
+living rent free	頭から離れない	—
+send it	思い切ってやれ、行け	—
+sending me	ウケる、笑える	This video is sending me.
+it's a vibe	いい雰囲気、最高	—
+low-key	ひそかに、控えめな	—
+high-key	あからさまに	—
+big yikes	ほんとにやばい、ドン引き	—
+say less	わかった、それ以上言わなくていい(了解)	"Want to get food?" "Say less."
+iykyk	わかる人にはわかる(If You Know You Know)	—
+ong	マジで(on God)	—
+w rizz	すごいモテ力	—
+side-eye	(疑い・非難の)横目、横目で見る	—
+pick-me	(異性に)気に入られようと他の同性を下げる人	—
+roman empire	しょっちゅう考えてしまうこと	—
+quiet quitting	最低限の仕事しかしないこと、静かな退職	—
+FAFO	ふざけたことすると痛い目見るぞ	—

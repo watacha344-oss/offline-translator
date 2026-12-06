@@ -1,0 +1,301 @@
+import {
+  loadEnglish, loadJapanese, hasJapanese, lookupEnglish, lookupJapanese,
+  tokenizeEnglish, tokenizeJapanese, jaTagLabel, SLANG_TAGS, COLLOQ_TAGS, isJapanese,
+} from './dict.js';
+
+const $ = (id) => document.getElementById(id);
+const input = $('input'), out = $('translation'), chipsEl = $('chips'), entriesEl = $('entries');
+const ui = { dir: 'auto', enReady: false, jaState: '読み込み中', ai: 'off', aiPct: 0, worker: null, jobId: 0, lastAI: '' };
+
+// ------------------------------------------------------------------ 起動
+init();
+async function init() {
+  renderStatus();
+  try {
+    const r = await loadEnglish();
+    ui.enReady = true;
+    ui.enCount = r.words;
+  } catch (e) {
+    ui.enError = true;
+  }
+  ui.jaState = 'lazy';
+  renderStatus();
+  update();
+  startAI();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// 和英辞書は大きいので、日本語を使うときに初めて読み込む
+let jaPromise = null;
+function ensureJapanese() {
+  if (jaPromise) return jaPromise;
+  ui.jaState = '読み込み中';
+  renderStatus();
+  jaPromise = loadJapanese().then((ja) => {
+    ui.jaState = ja ? `和英 ${ja.words.toLocaleString()}語` : 'none';
+    renderStatus();
+    update();
+  });
+  return jaPromise;
+}
+
+async function startAI() {
+  let cfg;
+  try {
+    const r = await fetch('data/config.json');
+    if (!r.ok) throw 0;
+    cfg = await r.json();
+  } catch {
+    ui.ai = 'none';
+    renderStatus(); renderAIState();
+    return;
+  }
+  $('modelName').textContent = cfg.model;
+  ui.cfg = cfg;
+  let enabled = cfg.source === 'local';
+  try { enabled = enabled || localStorage.getItem('aiEnabled') === '1'; } catch {}
+  if (!enabled) { ui.ai = 'optin'; renderStatus(); renderAIState(); scheduleAI(true); return; }
+  launchAI(cfg);
+}
+
+function enableAI() {
+  try { localStorage.setItem('aiEnabled', '1'); } catch {}
+  launchAI(ui.cfg);
+  scheduleAI(true);
+}
+
+function launchAI(cfg) {
+  ui.ai = 'loading';
+  renderStatus(); renderAIState();
+  if (ui.worker) ui.worker.terminate();
+  const w = new Worker('js/worker.js', { type: 'module' });
+  ui.worker = w;
+  w.onmessage = ({ data }) => {
+    if (data.type === 'progress') { ui.aiPct = data.pct; renderStatus(); renderAIState(); }
+    if (data.type === 'ready') { ui.ai = 'ready'; renderStatus(); renderAIState(); scheduleAI(true); }
+    if (data.type === 'error') { ui.ai = 'error'; ui.aiError = data.message; renderStatus(); renderAIState(); scheduleAI(true); }
+    if (data.type === 'result' && data.id === ui.jobId) {
+      ui.translating = !data.done;
+      if (data.error) out.innerHTML = `<span class="placeholder">翻訳できませんでした: ${esc(data.error)}</span>`;
+      else { out.textContent = data.text; ui.lastAI = data.text; }
+      $('copy').hidden = !data.text;
+      renderAIState();
+    }
+  };
+  w.postMessage({ type: 'load', config: cfg });
+}
+
+function renderStatus() {
+  const s = [];
+  if (ui.enError) s.push('<span class="warn">英和辞書を読み込めません</span>');
+  else s.push(ui.enReady ? `英和 ${ui.enCount.toLocaleString()}語` : '英和 読み込み中…');
+  if (ui.jaState === 'lazy') s.push('和英 (日本語入力時に読込)');
+  else if (ui.jaState === 'none') s.push('<span class="warn" title="setup を実行すると和英辞書(約20万語)が入ります">和英辞書 未導入</span>');
+  else s.push(ui.jaState === '読み込み中' ? '和英 読み込み中…' : ui.jaState);
+  const ai = { none: '<span class="warn" title="setup を実行すると文章翻訳が使えます">文章翻訳 未導入</span>',
+    loading: `AI 読み込み中 ${Math.round(ui.aiPct * 100)}%`, ready: 'AI 準備完了', error: '<span class="warn">AI 起動エラー</span>',
+    optin: '文章翻訳 オフ', off: '' }[ui.ai];
+  if (ai) s.push(ai);
+  $('status').innerHTML = s.map((x) => `<span>${x}</span>`).join('');
+}
+
+function renderAIState() {
+  const el = $('aiState');
+  el.className = 'ai-state';
+  if (ui.ai === 'loading') { el.textContent = `AIを準備中… ${Math.round(ui.aiPct * 100)}%`; el.classList.add('working'); }
+  else if (ui.translating) { el.textContent = '翻訳中'; el.classList.add('working'); }
+  else el.textContent = '';
+}
+
+// ------------------------------------------------------------------ 入力
+let dictTimer, aiTimer;
+input.addEventListener('input', () => {
+  clearTimeout(dictTimer); clearTimeout(aiTimer);
+  dictTimer = setTimeout(update, 150);
+  aiTimer = setTimeout(() => scheduleAI(), 700);
+});
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); update(); scheduleAI(true); }
+});
+$('clear').onclick = () => { input.value = ''; update(); scheduleAI(); input.focus(); };
+$('copy').onclick = () => navigator.clipboard?.writeText(out.textContent);
+$('swap').onclick = () => {
+  const d = direction();
+  if (ui.lastAI && sentenceMode()) input.value = ui.lastAI;
+  setDir(d === 'en-ja' ? 'ja-en' : 'en-ja');
+};
+document.querySelectorAll('.dir button').forEach((b) => (b.onclick = () => setDir(b.dataset.dir)));
+function setDir(d) {
+  ui.dir = d;
+  document.querySelectorAll('.dir button').forEach((b) => b.classList.toggle('on', b.dataset.dir === d));
+  update(); scheduleAI(true);
+}
+
+function direction() {
+  const d = ui.dir !== 'auto' ? ui.dir : isJapanese(input.value) ? 'ja-en' : 'en-ja';
+  if (d === 'ja-en' && ui.enReady) ensureJapanese();
+  return d;
+}
+
+// 単語・熟語として引くか、文章として訳すか
+function sentenceMode() {
+  const t = input.value.trim();
+  if (!t) return false;
+  if (direction() === 'en-ja') {
+    const n = t.split(/\s+/).length;
+    return n > 5 || /[.!?]\s|\n/.test(t) || (n > 1 && !lookupEnglish(t).length);
+  }
+  return t.length > 10 || /[。！？\n]/.test(t) || !lookupJapanese(t).length;
+}
+
+function scheduleAI(force) {
+  const t = input.value.trim();
+  const d = direction();
+  if (!t) { out.innerHTML = ''; ui.lastAI = ''; $('copy').hidden = true; return; }
+  const single = !sentenceMode();
+  if (ui.ai !== 'ready') {
+    out.innerHTML = `<span class="placeholder">${{
+      none: single ? '単語の意味は下の辞書に出ます。文章の翻訳には setup の実行が必要です。'
+        : '文章の翻訳には AI 翻訳モデルが必要です。フォルダ内の setup を一度実行してください(ネット接続が必要なのは最初の1回だけ)。',
+      loading: `AI 翻訳モデルを読み込み中です… ${Math.round(ui.aiPct * 100)}%(初回のみ。次回からはすぐ使えます)`,
+      optin: single ? '単語の意味は下の辞書に出ます。' : '',
+      error: 'AI 翻訳を起動できませんでした(ネット接続を確認してください): ' + esc(ui.aiError || ''),
+      off: '',
+    }[ui.ai] || ''}</span>`;
+    if (ui.ai === 'error' && !single) {
+      out.insertAdjacentHTML('beforeend', '<div class="optin" style="margin-top:12px"><button type="button" class="primary" id="retryAI">もう一度試す</button></div>');
+      $('retryAI').onclick = () => { launchAI(ui.cfg); scheduleAI(true); };
+    }
+    if (ui.ai === 'optin' && !single) {
+      out.innerHTML = `<div class="optin"><p>文章の翻訳には AI 翻訳モデルを使います。<br>初回だけ約${ui.cfg.sizeMB || 900}MBをダウンロードしてブラウザに保存し、次回からはオフラインでも動きます。Wi-Fi 環境をおすすめします。</p>
+        <button type="button" class="primary" id="enableAI">AI 文章翻訳を有効にする</button></div>`;
+      $('enableAI').onclick = enableAI;
+    }
+    return;
+  }
+  if (single) { out.innerHTML = '<span class="placeholder">単語の意味は下の辞書を見てください(意味が複数ある場合はすべて表示します)</span>'; $('copy').hidden = true; return; }
+  const key = d + '|' + t;
+  if (!force && key === ui.lastKey) return;
+  ui.lastKey = key;
+  ui.jobId++;
+  ui.translating = true; renderAIState();
+  const [src, tgt] = d === 'en-ja' ? ['en', 'ja'] : ['ja', 'en'];
+  ui.worker.postMessage({ type: 'translate', id: ui.jobId, text: t, src, tgt });
+}
+
+// ------------------------------------------------------------------ 辞書表示
+let selected = null;
+function update() {
+  const d = direction();
+  $('srcLabel').textContent = d === 'en-ja' ? '英語' : '日本語';
+  $('dstLabel').textContent = d === 'en-ja' ? '日本語' : '英語';
+  const t = input.value.trim();
+  chipsEl.innerHTML = ''; entriesEl.innerHTML = '';
+  if (!t || !ui.enReady) return;
+  if (!sentenceMode()) { selected = null; showLookup(t, d); return; }
+  const tokens = d === 'en-ja' ? tokenizeEnglish(t) : tokenizeJapanese(t);
+  for (const tok of tokens) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = tok.text;
+    b.className = 'chip' + (tok.phrase ? ' phrase' : '') + (tok.plain ? ' plain' : '');
+    if (tok.plain) b.disabled = true;
+    else b.onclick = () => { selected = tok.text; markSel(); showLookup(tok.text, d); };
+    chipsEl.append(b);
+  }
+  const hint = document.createElement('div');
+  hint.className = 'chips-hint';
+  hint.textContent = '語をクリックすると意味を表示します。下線つきは熟語・句動詞です。';
+  chipsEl.append(hint);
+  if (selected && tokens.some((x) => x.text === selected)) { markSel(); showLookup(selected, d); }
+}
+function markSel() { chipsEl.querySelectorAll('.chip').forEach((c) => c.classList.toggle('sel', c.textContent === selected)); }
+
+function showLookup(text, d) {
+  const groups = d === 'en-ja' || !isJapanese(text) ? lookupEnglish(text) : lookupJapanese(text);
+  entriesEl.innerHTML = '';
+  if (!groups.length) {
+    entriesEl.innerHTML = `<p class="empty">「${esc(text)}」は辞書に見つかりませんでした。${
+      d === 'ja-en' && !hasJapanese() ? '和英辞書(JMdict)を入れると見つかる語が大幅に増えます。' : ''}</p>`;
+    return;
+  }
+  for (const g of groups) {
+    if (g.from || g.reverse) {
+      const p = document.createElement('p');
+      p.className = 'group-note';
+      p.innerHTML = g.reverse ? `「<b>${esc(g.query)}</b>」を意味に含む英単語`
+        : `「${esc(g.from)}」→ 元の形「<b>${esc(g.query)}</b>」${g.why && g.why.length ? '(' + esc(g.why.join('・')) + ')' : ''}`;
+      entriesEl.append(p);
+    }
+    if (g.reverse) { entriesEl.append(renderReverse(g.entries)); continue; }
+    for (const e of g.entries) entriesEl.append(renderEntry(e));
+  }
+}
+
+function renderEntry(e) {
+  const div = document.createElement('article');
+  div.className = 'entry';
+  const badges = [];
+  if (e.kind === 'slang') badges.push('<span class="badge slang">スラング</span>');
+  if (e.kind === 'idiom') badges.push('<span class="badge idiom">熟語・句動詞</span>');
+  if (e.kind === 'dict' && e.senses.some((s) => s.includes('《俗》'))) badges.push('<span class="badge slang">俗語の意味あり</span>');
+  if (e.kind === 'jmdict' && e.senses.some((s) => s[2].some((t) => SLANG_TAGS.has(t)))) badges.push('<span class="badge slang">スラングの意味あり</span>');
+  if (e.basic) badges.push('<span class="badge quiet">基本2000語</span>');
+  if (e.common) badges.push('<span class="badge quiet">よく使う語</span>');
+  const n = e.senses.length;
+  if (n > 1) badges.push(`<span class="badge quiet">意味 ${n}件</span>`);
+  const reading = e.reading ? `<span class="reading">${esc(e.reading)}</span>` : '';
+  const others = e.others && e.others.length ? `<span class="reading">(${esc(e.others.join('・'))})</span>` : '';
+  let senses;
+  if (e.kind === 'jmdict') senses = renderJmSenses(e.senses);
+  else senses = e.senses.map((s) => `<li class="${s.includes('《俗》') ? 'is-slang' : ''}">${fmtEj(s)}</li>`).join('');
+  div.innerHTML = `<div class="entry-head"><span class="headword" lang="${e.lang}">${esc(e.head)}</span>${reading}${others}${badges.join('')}</div>
+    <ol class="senses">${senses}</ol>${n > LIMIT ? `<button type="button" class="text more">残り ${n - LIMIT} 件の意味も表示</button>` : ''}${e.example ? `<div class="example" lang="${e.lang}">${esc(e.example)}</div>` : ''}`;
+  if (n > LIMIT) {
+    const items = [...div.querySelectorAll('ol.senses > li')];
+    items.slice(LIMIT).forEach((li) => (li.hidden = true));
+    div.querySelector('.more').onclick = (ev) => { items.forEach((li) => (li.hidden = false)); ev.target.remove(); };
+  }
+  return div;
+}
+const LIMIT = 12;
+
+function renderJmSenses(senses) {
+  let lastPos = '';
+  return senses.map(([pos, gloss, misc, field, info]) => {
+    const posTxt = [...new Set(pos.map(jaTagLabel))].join('・');
+    const showPos = posTxt && posTxt !== lastPos;
+    lastPos = posTxt;
+    const tags = misc.map((t) => `<span class="tag ${SLANG_TAGS.has(t) || COLLOQ_TAGS.has(t) ? 'slang' : ''}">${esc(jaTagLabel(t))}</span>`).join('')
+      + field.map((t) => `<span class="tag">${esc(jaTagLabel(t))}</span>`).join('');
+    const slang = misc.some((t) => SLANG_TAGS.has(t));
+    return `<li class="${slang ? 'is-slang' : ''}">${showPos ? `<span class="pos">${esc(posTxt)}</span>` : ''}<span lang="en">${esc(gloss)}</span>${tags}${info ? ` <span class="note">(${esc(info)})</span>` : ''}</li>`;
+  }).join('');
+}
+
+function renderReverse(list) {
+  const box = document.createElement('div');
+  box.className = 'entry rev';
+  for (const r of list) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.lang = 'en'; b.textContent = r.head;
+    b.onclick = () => { input.value = r.head.split(',')[0]; setDir('auto'); };
+    const s = document.createElement('span');
+    s.textContent = r.senses.slice(0, 3).map((x) => x.replace(/[『』]/g, '')).join(' / ');
+    box.append(b, s);
+  }
+  return box;
+}
+
+// EJDict の記号を見やすく整形
+function fmtEj(s) {
+  return esc(s)
+    .replace(/『([^』]*)』/g, '<b>$1</b>')
+    .replace(/《俗》/g, '<span class="tag slang">俗語</span>')
+    .replace(/《話》/g, '<span class="tag slang">口語</span>')
+    .replace(/《米》/g, '<span class="tag">米</span>').replace(/《英》/g, '<span class="tag">英</span>')
+    .replace(/〈C〉/g, '<span class="tag">可算</span>').replace(/〈U〉/g, '<span class="tag">不可算</span>')
+    .replace(/《([^》]*)》/g, '<span class="note">《$1》</span>');
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
